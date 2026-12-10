@@ -276,7 +276,17 @@ Case stages move `new` → `docs_pending` → `ready_to_submit` → `submitted` 
 Shared contact fields plus `services[]` (`service_type` + `service_details`), min 1 service.
 
 ### LeadConvertIn
-`visa_product_id?`, `passport_product_id?`, `traveler?`, `service_details?`, `create_case` (true), `create_order` (true)
+`email?`, `visa_product_id?`, `passport_product_id?`, `traveler?`, `service_details?`, `create_case` (true), `create_order` (true)
+
+Email is **optional** on convert (`POST /api/crm/leads/{lead_id}/convert`). The customer is resolved in this order:
+
+1. `email` from the request, else the lead's email → match `customers.email` (lowercased).
+2. Otherwise, or when no email match exists, the lead's `phone` → match `customers.phone_digits` (last 10 digits, so `+91 99048 66090` and `09904866090` are the same customer).
+3. No match → create a customer. `email` may be `null`; `phone_digits` is stored.
+
+When `email` is sent and differs from the lead, it is saved on the lead and filled in on a matched customer that has no email (never stolen from another customer). A lead with neither an email nor a phone of at least 10 digits returns **400** `Add an email or a phone number (at least 10 digits) to convert this lead`. The old `Lead email required to convert` error is gone.
+
+Customer records (collection `customers`): `email` is nullable; new field `phone_digits` (indexed with `tenant_id`). Phone-only customers cannot sign in to the customer portal until an email is added, and email notifications for them are logged but not sent.
 
 ### LeadFollowUpIn
 `contacted_at?`, `channel` (`phone` | `whatsapp` | `email` | `in_person` | `other`), `outcome` (`follow_up` | `callback` | `no_answer` | `switched_off` | `interested` | `not_interested` | `wrong_number` | `invalid` | `converted`), `notes?`, `next_follow_up_at?`, `forced_status?`

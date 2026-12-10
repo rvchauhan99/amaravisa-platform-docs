@@ -61,7 +61,7 @@ See also: [Release note — Manual bank payment and CRM confirmation](releases/2
 | `/cases/closed` | `GET /api/crm/cases` (closed filters) | `closed_cases` |
 | `/offline-case` | `POST /api/crm/cases` (optional `travelers[]` 1–6 → N linked cases; redirect to primary `case_id`) | `offline_case` |
 | `/tasks` | `/api/crm/tasks*` | `tasks` |
-| `/leads`, `/leads/new` | `/api/crm/leads*` | `leads` (UI) |
+| `/leads`, `/leads/new` | `/api/crm/leads*`. Convert dialog → `POST /api/crm/leads/{id}/convert` with optional `email` (pre-filled from the lead). Phone-only leads convert; the customer is matched by email, else by phone (last 10 digits). Cards and the side panel show a **No email** tag. Convert is disabled only when there is no email and no phone; API errors show inside the dialog. Visa/passport → case (`/cases/:id`); other services → service order (`/service-orders`). | `leads` (UI) |
 | `/follow-ups` | `/api/crm/lead-follow-ups*` | `follow_ups` (UI) |
 | `/clients`, `/clients/:id` | `/api/crm/clients*` (case history/recent work include `case_group_id` for family badge) | `clients` |
 | `/service-orders` | `/api/crm/service-orders*` | `service_orders` |

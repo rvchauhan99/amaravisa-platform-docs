@@ -317,10 +317,19 @@ BODY_OVERRIDES = {
         ],
     },
     "LeadConvertIn": {
-        "visa_product_id": DUMMY_ID,
-        "traveler": {"full_name": "Rahul Patel"},
-        "create_case": True,
+        "email": None,
+        "create_case": False,
         "create_order": True,
+        "service_details": {
+            "trip_type": "one_way",
+            "origin": "Dubai",
+            "destination": "Ahmedabad",
+            "destination_country_code": "IN",
+            "departure_date": "2026-12-01",
+            "passengers": 1,
+            "budget": 31493,
+            "notes": "Phone-only ticket lead; customer matched by phone",
+        },
     },
     "LeadFollowUpIn": {
         "channel": "phone",
@@ -372,6 +381,13 @@ BODY_OVERRIDES = {
 RESPONSE_OVERRIDES = {
     ("get", "/api/"): {"service": "Visa Consultancy API", "status": "ok"},
     ("get", "/api/health"): {"status": "ok"},
+    ("post", "/api/crm/leads/{lead_id}/convert"): {
+        "ok": True,
+        "customer_id": DUMMY_ID,
+        "case_id": None,
+        "service_order_id": DUMMY_ID_2,
+        "already_converted": False,
+    },
     ("get", "/api/payment/bank-details"): {
         "bank_name": "HDFC Bank",
         "account_name": "AMARAVISA INDIA PRIVATE LIMITED",
