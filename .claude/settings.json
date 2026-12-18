@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m pytest tests/test_lead_detail_edit.py -q)",
+      "Bash(CI=true BUILD_PATH=/private/tmp/claude-501/s/339233782163/scratchpad/crm-build npx craco build)",
+      "Bash(ps -p 8001,17991,5142,89719 -o pid,command)",
+      "Bash(BROWSER=none npm start)",
+      "ClaudeInChromeDomain(localhost:3001)",
+      "Bash(python3 scripts/generate_catalogs.py)"
+    ]
+  }
+}

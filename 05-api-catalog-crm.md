@@ -5,7 +5,7 @@ These endpoints power the **staff CRM**. All require a staff JWT (`Authorization
 Interactive docs: [Swagger UI](http://127.0.0.1:8000/docs) · snapshot in [`openapi/openapi.json`](openapi/openapi.json).
 
 
-**73 operations** in this catalog.
+**77 operations** in this catalog.
 
 ## crm_commercial
 
@@ -24,12 +24,16 @@ Interactive docs: [Swagger UI](http://127.0.0.1:8000/docs) · snapshot in [`open
 | GET | `/api/crm/leads` | staff JWT (+ menu where noted) |  | status, source, country, assigned_to, visa_type, service_type, outcome, due, q, from_date, to_date, next_from, next_to, contacted_from, contacted_to, page, limit, sort_by, sort_order | List Leads |
 | POST | `/api/crm/leads` | staff JWT (+ menu where noted) | LeadIn |  | Create Lead |
 | POST | `/api/crm/leads/batch` | staff JWT (+ menu where noted) | LeadBatchCreateIn |  | Create Leads Batch |
+| POST | `/api/crm/leads/bulk-assign` | staff JWT (+ menu where noted) | LeadBulkAssignIn |  | Bulk Assign Leads |
 | GET | `/api/crm/leads/{lead_id}` | staff JWT (+ menu where noted) |  |  | Get Lead |
 | PATCH | `/api/crm/leads/{lead_id}` | staff JWT (+ menu where noted) | LeadPatchIn |  | Patch Lead |
+| POST | `/api/crm/leads/{lead_id}/close` | staff JWT (+ menu where noted) | LeadCloseIn |  | Close Lead |
 | POST | `/api/crm/leads/{lead_id}/convert` | staff JWT (+ menu where noted) | LeadConvertIn |  | Convert Lead |
 | GET | `/api/crm/leads/{lead_id}/follow-ups` | staff JWT (+ menu where noted) |  |  | List Lead Follow Ups |
 | POST | `/api/crm/leads/{lead_id}/follow-ups` | staff JWT (+ menu where noted) | LeadFollowUpIn |  | Create Lead Follow Up |
 | GET | `/api/crm/leads/{lead_id}/group` | staff JWT (+ menu where noted) |  |  | Get Lead Group |
+| GET | `/api/crm/leads/{lead_id}/linked-work` | staff JWT (+ menu where noted) |  |  | Get Lead Linked Work |
+| POST | `/api/crm/leads/{lead_id}/mark-lost` | staff JWT (+ menu where noted) | LeadMarkLostIn |  | Mark Lead Lost |
 | GET | `/api/crm/qa-reviews` | staff JWT (+ menu where noted) |  |  | List Qa Reviews |
 | POST | `/api/crm/qa-reviews` | staff JWT (+ menu where noted) | QaReviewIn |  | Create Qa Review |
 | PATCH | `/api/crm/qa-reviews/{review_id}/outcome` | staff JWT (+ menu where noted) | QaReviewOutcomeIn |  | Patch Qa Outcome |
